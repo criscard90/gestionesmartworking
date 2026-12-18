@@ -307,11 +307,11 @@
             }
             dom.calendarList.innerHTML = html;
             
-            const netti = workdays - count.ferie;
+            const netti = workdays - count.ferie - count.malattia;
             dom.workableDays.textContent = workdays;
-            dom.effectiveDays.textContent = netti - count.malattia;
+            dom.effectiveDays.textContent = netti;
             
-            const tSW = Math.max(0, Math.round(netti * (conf.percentage/100)) - count.malattia - conf.recovery);
+            const tSW = Math.max(0, Math.round(netti * (conf.percentage/100)) - conf.recovery);
             const tPres = Math.round(netti * (1 - conf.percentage/100)) + conf.recovery;
             
             dom.targetSW.textContent = tSW; dom.targetPresenza.textContent = tPres;
